@@ -1,32 +1,30 @@
 name: Build
 
 on:
-workflow_dispatch:
+  workflow_dispatch:
 
 jobs:
-build:
-runs-on: ubuntu-latest
+  build:
+    runs-on: ubuntu-latest
 
-```
-steps:
-  - name: Checkout
-    uses: actions/checkout@v4
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
 
-  - name: Setup Java
-    uses: actions/setup-java@v4
-    with:
-      distribution: temurin
-      java-version: 17
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
 
-  - name: Allow gradlew
-    run: chmod +x gradlew
+      - name: Allow gradlew
+        run: chmod +x gradlew
 
-  - name: Build
-    run: ./gradlew build
+      - name: Build
+        run: ./gradlew build
 
-  - name: Upload jar
-    uses: actions/upload-artifact@v4
-    with:
-      name: meteor-client
-      path: build/libs/*.jar
-```
+      - name: Upload jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: meteor-client
+          path: build/libs/*.jar
